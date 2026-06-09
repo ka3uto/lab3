@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Collaborative Grid - Лабораторна 3</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="header">
+    <h1>Collaborative Grid: PWA</h1>
+    <div class="toolbar">
+      <button id="enable-push">Увімкнути push</button>
+      <div id="status" class="status">Підключення...</div>
+    </div>
+  </header>
+  <main>
+    <section class="stats">
+      <div class="stat"><span>Усього</span><strong id="stat-total">0</strong></div>
+      <div class="stat"><span>Активні</span><strong id="stat-active">0</strong></div>
+      <div class="stat"><span>Заповненість</span><strong id="stat-fill">0%</strong></div>
+      <div class="stat"><span>Ентропія</span><strong id="stat-entropy">0</strong></div>
+    </section>
+    <div class="grid-wrap"><div id="grid" class="grid"></div></div>
+    <p id="log" class="log">Очікування service worker.</p>
+  </main>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}?v=3"></script>
+</body>
+</html>
